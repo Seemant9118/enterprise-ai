@@ -1,7 +1,4 @@
 import logging
-from dotenv import load_dotenv
-
-load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -9,11 +6,18 @@ logging.basicConfig(
 )
 
 from fastapi import FastAPI
-from app.api.routes.ai import router as ai_router
+from app.api.routes.users.users import router as users_router
+from app.api.routes.ai.ai import router as ai_router
 
 app = FastAPI(
     title="Enterprise AI Playground",
     version="1.0.0"
+)
+
+app.include_router(
+    users_router,
+    prefix="/api/users",
+    tags=["Users"]
 )
 
 app.include_router(
@@ -24,4 +28,9 @@ app.include_router(
 
 @app.get("/")
 async def root():
-    return {"message": "Enterprise AI Playground is running"}
+    return {"message": "Enterprise AI Playground is running!"}
+
+
+@app.get("/health")
+async def health_check():
+    return {"status": "healthy"}
