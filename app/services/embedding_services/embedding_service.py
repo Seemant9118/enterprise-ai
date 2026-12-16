@@ -1,7 +1,12 @@
 import asyncio
 import logging
 from google import genai
-from app.core.config import GEMINI_API_KEY, GEMINI_EMBEDDING_MODEL
+from google.genai import types
+from app.core.config import (
+    GEMINI_API_KEY,
+    GEMINI_EMBEDDING_DIMENSIONS,
+    GEMINI_EMBEDDING_MODEL,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -28,10 +33,17 @@ def _get_embedding_model() -> str:
 async def generate_embedding(text: str) -> list[float]:
     """Generate an embedding vector for a single text input using Gemini."""
     model_name = _get_embedding_model()
-    logger.info("Generating Gemini embedding | model=%s", model_name)
+    logger.info(
+        "Generating Gemini embedding | model=%s | dims=%d",
+        model_name,
+        GEMINI_EMBEDDING_DIMENSIONS,
+    )
     response = await client.aio.models.embed_content(
         model=model_name,
         contents=text,
+        config=types.EmbedContentConfig(
+            output_dimensionality=GEMINI_EMBEDDING_DIMENSIONS,
+        ),
     )
 
     if not response.embeddings or response.embeddings[0].values is None:

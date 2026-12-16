@@ -8,6 +8,8 @@ logging.basicConfig(
 from fastapi import FastAPI
 from app.api.routes.users.users import router as users_router
 from app.api.routes.ai.ai import router as ai_router
+from app.api.routes.documents.document import router as document_router
+
 
 app = FastAPI(
     title="Enterprise AI Playground",
@@ -24,6 +26,12 @@ app.include_router(
     ai_router,
     prefix="/api/ai",
     tags=["AI"]
+)
+
+app.include_router(
+    document_router,
+    prefix="/api/documents",
+    tags=["Documents"]
 )
 
 @app.get("/")
