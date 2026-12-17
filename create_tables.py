@@ -2,7 +2,7 @@ import asyncio
 
 from app.db.base import Base
 from app.db.database import engine
-from app.models.document import Document
+from app.models import Document, DocumentChunk
 
 
 async def create_tables():
